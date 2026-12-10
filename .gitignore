@@ -10,8 +10,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .DS_Store
-# Local runtime logs and generated predictions (keep folder via .gitkeep)
-logs/*.json
-logs/*.jsonl
+# Keep experiment logs in the submission: they document retrieval and self-check.
+# Ignore only local scratch logs.
+logs/.local/
+# Generated demo/ablation outputs are reproducible; official outputs belong in data/submission.
 outputs/*.json
 outputs/*.jsonl

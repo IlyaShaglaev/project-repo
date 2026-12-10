@@ -1,0 +1,8 @@
+{"source_instance_id": "CUB_01", "text": "On NQ, fine-tuning Qwen 7B achieves context-utilisation performance on par with Regular Qwen 32B."}
+{"source_instance_id": "CUB_02", "text": "For Regular models the top performers are Command A on DRUID and GPT-4.1 on NQ."}
+{"source_instance_id": "CUB_03", "text": "PH3 +context outperforms Regular under conflicting context and underperforms it under irrelevant context."}
+{"source_instance_id": "CUB_04", "text": "On gold contexts in DRUID, the Spearman coefficient between BCU and model size for Multi-agent is 0.42."}
+{"source_instance_id": "MMECOT_01", "text": "Kimi k1.5 achieves the highest CoT quality among the evaluated models and scores ahead of GPT-4o."}
+{"source_instance_id": "MMECOT_02", "text": "The reported F1 for QVQ on the CoT quality measure is 62.0%."}
+{"source_instance_id": "MMECOT_03", "text": "The study reports a 6.8% drop in performance for InternVL2.5-8B on perception tasks when CoT prompting is used."}
+{"source_instance_id": "MMECOT_04", "text": "According to the study, approximately 30–40% of reflection steps fail to contribute to solving the question."}

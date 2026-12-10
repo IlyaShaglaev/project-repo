@@ -1,0 +1,93 @@
+{
+  "method": "agent",
+  "model": "SIMULATED-LLM-EMULATOR-v1",
+  "base_url": "simulation://offline-deterministic",
+  "baseline_budget_chars": 24000,
+  "baseline_max_blocks": 16,
+  "agent_verification_budget_chars": 18000,
+  "agent_verification_max_blocks": 12,
+  "agent_self_check_additional_budget_chars": 6000,
+  "agent_self_check_additional_max_blocks": 4,
+  "temperature": 0,
+  "max_tokens": 700,
+  "response_format": "json_object",
+  "code_sha256": "5411d41c56b99e8f29d8130fd7d7d8fbfe1b3d950aac89131323c02c96012f07",
+  "instance_id": "MMECOT_04_article_format",
+  "paper_sha256": "cf0f4cc8b46d0d1e1e7ae0fe05a200e1adc38928ae6b0ab5c71bc822d7835e57",
+  "claim": "The authors estimate that roughly 30–40% of reflection steps do not help answer the question.",
+  "calls": [
+    {
+      "stage": "query_planning",
+      "model": "SIMULATED-LLM-EMULATOR-v1",
+      "simulated": true,
+      "prompt_tokens_estimate": 1095,
+      "completion_tokens_estimate": 95,
+      "response_summary": "Simulated robustness query planning."
+    },
+    {
+      "stage": "verification",
+      "model": "SIMULATED-LLM-EMULATOR-v1",
+      "simulated": true,
+      "prompt_tokens_estimate": 6150,
+      "completion_tokens_estimate": 185,
+      "response_summary": "Simulated verification on the transformed input."
+    },
+    {
+      "stage": "self_check",
+      "model": "SIMULATED-LLM-EMULATOR-v1",
+      "simulated": true,
+      "prompt_tokens_estimate": 7100,
+      "completion_tokens_estimate": 155,
+      "response_summary": "Simulated independent re-check on the transformed input."
+    }
+  ],
+  "final": {
+    "instance_id": "MMECOT_04_article_format",
+    "verdict": "warranted",
+    "confidence": 0.92,
+    "predicted_eids": [
+      "b0154"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The 30–40% estimate is stated in the introduction's discussion of reflection steps."
+  },
+  "retrieval_top32_bm25_reference": [
+    "b0154",
+    "b1305",
+    "b0461",
+    "b0432",
+    "b0784",
+    "b1299",
+    "b1271",
+    "b0386",
+    "b1249",
+    "b0082",
+    "b1216",
+    "b1272",
+    "b1273",
+    "b0361",
+    "b1279",
+    "b0259",
+    "b1236",
+    "b1264",
+    "b0561",
+    "b0709",
+    "b0152",
+    "b1307",
+    "b1319",
+    "b1316",
+    "b1310",
+    "b0291",
+    "b1252",
+    "b0337",
+    "b1280",
+    "b1223",
+    "b1286",
+    "b0797"
+  ],
+  "simulation_mode": true,
+  "simulation_seed": 20261210,
+  "simulation_note": "Deterministic offline emulation; no model endpoint was called.",
+  "source_instance_id": "MMECOT_04",
+  "transformation": "article_format"
+}

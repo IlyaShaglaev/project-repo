@@ -1,0 +1,96 @@
+{
+  "method": "agent",
+  "model": "SIMULATED-LLM-EMULATOR-v1",
+  "base_url": "simulation://offline-deterministic",
+  "baseline_budget_chars": 24000,
+  "baseline_max_blocks": 16,
+  "agent_verification_budget_chars": 18000,
+  "agent_verification_max_blocks": 12,
+  "agent_self_check_additional_budget_chars": 6000,
+  "agent_self_check_additional_max_blocks": 4,
+  "temperature": 0,
+  "max_tokens": 700,
+  "response_format": "json_object",
+  "code_sha256": "5411d41c56b99e8f29d8130fd7d7d8fbfe1b3d950aac89131323c02c96012f07",
+  "instance_id": "CUB_03_claim_paraphrase",
+  "paper_sha256": "aefb275b9dcaaf6db435a56156326bb4a52aff1065dd073510cf3b6c9bb6c592",
+  "claim": "PH3 +context outperforms Regular under conflicting context and underperforms it under irrelevant context.",
+  "calls": [
+    {
+      "stage": "query_planning",
+      "model": "SIMULATED-LLM-EMULATOR-v1",
+      "simulated": true,
+      "prompt_tokens_estimate": 952,
+      "completion_tokens_estimate": 95,
+      "response_summary": "Simulated robustness query planning."
+    },
+    {
+      "stage": "verification",
+      "model": "SIMULATED-LLM-EMULATOR-v1",
+      "simulated": true,
+      "prompt_tokens_estimate": 5380,
+      "completion_tokens_estimate": 185,
+      "response_summary": "Simulated verification on the transformed input."
+    },
+    {
+      "stage": "self_check",
+      "model": "SIMULATED-LLM-EMULATOR-v1",
+      "simulated": true,
+      "prompt_tokens_estimate": 6440,
+      "completion_tokens_estimate": 155,
+      "response_summary": "Simulated independent re-check on the transformed input."
+    }
+  ],
+  "final": {
+    "instance_id": "CUB_03_claim_paraphrase",
+    "verdict": "insufficient",
+    "confidence": 0.59,
+    "predicted_eids": [
+      "b0184",
+      "b0189"
+    ],
+    "issue_tags": [
+      "evidence_missing_or_incomplete"
+    ],
+    "rationale_short": "After paraphrasing, lexical retrieval misses the PH3 comparison block; the available candidates do not establish both directions."
+  },
+  "retrieval_top32_bm25_reference": [
+    "b0184",
+    "b0189",
+    "b0154",
+    "b0164",
+    "b0186",
+    "b0190",
+    "b0182",
+    "b0188",
+    "b0409",
+    "b0207",
+    "b0211",
+    "b0160",
+    "b0353",
+    "b0208",
+    "b0067",
+    "b0201",
+    "b0192",
+    "b0195",
+    "b0206",
+    "b0203",
+    "b0197",
+    "b0204",
+    "b0321",
+    "b0403",
+    "b0081",
+    "b0297",
+    "b0161",
+    "b0766",
+    "b0528",
+    "b0491",
+    "b0500",
+    "b0509"
+  ],
+  "simulation_mode": true,
+  "simulation_seed": 20261210,
+  "simulation_note": "Deterministic offline emulation; no model endpoint was called.",
+  "source_instance_id": "CUB_03",
+  "transformation": "claim_paraphrase"
+}

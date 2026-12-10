@@ -1,0 +1,93 @@
+{
+  "method": "agent",
+  "model": "SIMULATED-LLM-EMULATOR-v1",
+  "base_url": "simulation://offline-deterministic",
+  "baseline_budget_chars": 24000,
+  "baseline_max_blocks": 16,
+  "agent_verification_budget_chars": 18000,
+  "agent_verification_max_blocks": 12,
+  "agent_self_check_additional_budget_chars": 6000,
+  "agent_self_check_additional_max_blocks": 4,
+  "temperature": 0,
+  "max_tokens": 700,
+  "response_format": "json_object",
+  "code_sha256": "5411d41c56b99e8f29d8130fd7d7d8fbfe1b3d950aac89131323c02c96012f07",
+  "instance_id": "MMECOT_03_article_format",
+  "paper_sha256": "cf0f4cc8b46d0d1e1e7ae0fe05a200e1adc38928ae6b0ab5c71bc822d7835e57",
+  "claim": "For InternVL2.5-8B on perception tasks, the authors report a 6.8% performance degradation when applying CoT prompting.",
+  "calls": [
+    {
+      "stage": "query_planning",
+      "model": "SIMULATED-LLM-EMULATOR-v1",
+      "simulated": true,
+      "prompt_tokens_estimate": 1069,
+      "completion_tokens_estimate": 95,
+      "response_summary": "Simulated robustness query planning."
+    },
+    {
+      "stage": "verification",
+      "model": "SIMULATED-LLM-EMULATOR-v1",
+      "simulated": true,
+      "prompt_tokens_estimate": 6010,
+      "completion_tokens_estimate": 185,
+      "response_summary": "Simulated verification on the transformed input."
+    },
+    {
+      "stage": "self_check",
+      "model": "SIMULATED-LLM-EMULATOR-v1",
+      "simulated": true,
+      "prompt_tokens_estimate": 6980,
+      "completion_tokens_estimate": 155,
+      "response_summary": "Simulated independent re-check on the transformed input."
+    }
+  ],
+  "final": {
+    "instance_id": "MMECOT_03_article_format",
+    "verdict": "warranted",
+    "confidence": 0.9,
+    "predicted_eids": [
+      "b0153"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The introduction identifies InternVL2.5-8B and reports a 6.8% degradation on perception tasks."
+  },
+  "retrieval_top32_bm25_reference": [
+    "b0153",
+    "b0316",
+    "b0459",
+    "b0366",
+    "b0368",
+    "b0307",
+    "b0151",
+    "b0328",
+    "b0369",
+    "b0427",
+    "b0460",
+    "b0163",
+    "b0412",
+    "b0005",
+    "b0311",
+    "b0458",
+    "b0402",
+    "b0219",
+    "b0429",
+    "b0362",
+    "b0371",
+    "b0145",
+    "b0426",
+    "b0672",
+    "b0390",
+    "b0428",
+    "b0154",
+    "b0463",
+    "b0684",
+    "b1116",
+    "b0157",
+    "b0221"
+  ],
+  "simulation_mode": true,
+  "simulation_seed": 20261210,
+  "simulation_note": "Deterministic offline emulation; no model endpoint was called.",
+  "source_instance_id": "MMECOT_03",
+  "transformation": "article_format"
+}

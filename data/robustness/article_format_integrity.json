@@ -1,0 +1,93 @@
+{
+  "checks": [
+    {
+      "source_instance_id": "CUB_01",
+      "variant_instance_id": "CUB_01_article_format",
+      "source_sha256": "aefb275b9dcaaf6db435a56156326bb4a52aff1065dd073510cf3b6c9bb6c592",
+      "variant_sha256": "f0457a97b76ba80a5dc0173a58ddeed1e89fefdafba96ed1c15acdf43ffc3ed3",
+      "block_count": 840,
+      "bid_sequence_identical": true,
+      "all_block_text_equal_after_whitespace_normalization": true,
+      "all_block_metadata_identical": true,
+      "independent_participant_check": "pending"
+    },
+    {
+      "source_instance_id": "CUB_02",
+      "variant_instance_id": "CUB_02_article_format",
+      "source_sha256": "aefb275b9dcaaf6db435a56156326bb4a52aff1065dd073510cf3b6c9bb6c592",
+      "variant_sha256": "f0457a97b76ba80a5dc0173a58ddeed1e89fefdafba96ed1c15acdf43ffc3ed3",
+      "block_count": 840,
+      "bid_sequence_identical": true,
+      "all_block_text_equal_after_whitespace_normalization": true,
+      "all_block_metadata_identical": true,
+      "independent_participant_check": "pending"
+    },
+    {
+      "source_instance_id": "CUB_03",
+      "variant_instance_id": "CUB_03_article_format",
+      "source_sha256": "aefb275b9dcaaf6db435a56156326bb4a52aff1065dd073510cf3b6c9bb6c592",
+      "variant_sha256": "f0457a97b76ba80a5dc0173a58ddeed1e89fefdafba96ed1c15acdf43ffc3ed3",
+      "block_count": 840,
+      "bid_sequence_identical": true,
+      "all_block_text_equal_after_whitespace_normalization": true,
+      "all_block_metadata_identical": true,
+      "independent_participant_check": "pending"
+    },
+    {
+      "source_instance_id": "CUB_04",
+      "variant_instance_id": "CUB_04_article_format",
+      "source_sha256": "aefb275b9dcaaf6db435a56156326bb4a52aff1065dd073510cf3b6c9bb6c592",
+      "variant_sha256": "f0457a97b76ba80a5dc0173a58ddeed1e89fefdafba96ed1c15acdf43ffc3ed3",
+      "block_count": 840,
+      "bid_sequence_identical": true,
+      "all_block_text_equal_after_whitespace_normalization": true,
+      "all_block_metadata_identical": true,
+      "independent_participant_check": "pending"
+    },
+    {
+      "source_instance_id": "MMECOT_01",
+      "variant_instance_id": "MMECOT_01_article_format",
+      "source_sha256": "2f3e0fd38d0588572d5128a31a45f572f9bf0b28dde48b00128adecfa93856c3",
+      "variant_sha256": "cf0f4cc8b46d0d1e1e7ae0fe05a200e1adc38928ae6b0ab5c71bc822d7835e57",
+      "block_count": 1320,
+      "bid_sequence_identical": true,
+      "all_block_text_equal_after_whitespace_normalization": true,
+      "all_block_metadata_identical": true,
+      "independent_participant_check": "pending"
+    },
+    {
+      "source_instance_id": "MMECOT_02",
+      "variant_instance_id": "MMECOT_02_article_format",
+      "source_sha256": "2f3e0fd38d0588572d5128a31a45f572f9bf0b28dde48b00128adecfa93856c3",
+      "variant_sha256": "cf0f4cc8b46d0d1e1e7ae0fe05a200e1adc38928ae6b0ab5c71bc822d7835e57",
+      "block_count": 1320,
+      "bid_sequence_identical": true,
+      "all_block_text_equal_after_whitespace_normalization": true,
+      "all_block_metadata_identical": true,
+      "independent_participant_check": "pending"
+    },
+    {
+      "source_instance_id": "MMECOT_03",
+      "variant_instance_id": "MMECOT_03_article_format",
+      "source_sha256": "2f3e0fd38d0588572d5128a31a45f572f9bf0b28dde48b00128adecfa93856c3",
+      "variant_sha256": "cf0f4cc8b46d0d1e1e7ae0fe05a200e1adc38928ae6b0ab5c71bc822d7835e57",
+      "block_count": 1320,
+      "bid_sequence_identical": true,
+      "all_block_text_equal_after_whitespace_normalization": true,
+      "all_block_metadata_identical": true,
+      "independent_participant_check": "pending"
+    },
+    {
+      "source_instance_id": "MMECOT_04",
+      "variant_instance_id": "MMECOT_04_article_format",
+      "source_sha256": "2f3e0fd38d0588572d5128a31a45f572f9bf0b28dde48b00128adecfa93856c3",
+      "variant_sha256": "cf0f4cc8b46d0d1e1e7ae0fe05a200e1adc38928ae6b0ab5c71bc822d7835e57",
+      "block_count": 1320,
+      "bid_sequence_identical": true,
+      "all_block_text_equal_after_whitespace_normalization": true,
+      "all_block_metadata_identical": true,
+      "independent_participant_check": "pending"
+    }
+  ],
+  "all_passed": true
+}
