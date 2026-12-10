@@ -1,36 +1,55 @@
-"""Okapi BM25 across all of one paper's blocks."""
 import math
 import re
+import unicodedata
 from collections import Counter
 
 
+STOPWORDS = set("a an the and or on at by in of for to as is are was were than that with it its this".split())
+
+
 def tokens(text):
-    return re.findall(r"[^\W_]+(?:[.-][^\W_]+)*", text.casefold(), flags=re.UNICODE)
+    text = unicodedata.normalize("NFKC", text).lower().replace("−", "-")
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
+    return [word for word in re.findall(r"\d+(?:\.\d+)?|[^\W\d_]+[a-z0-9]*", text)
+            if word not in STOPWORDS]
 
 
-def rank(blocks, query):
-    docs = [Counter(tokens(b.get("label", "") + " " + b["text"])) for b in blocks]
-    freq = Counter(term for doc in docs for term in doc)
-    words = set(tokens(query))
-    mean = sum(sum(d.values()) for d in docs) / len(docs) or 1
+def rank(claim, blocks, *, agent):
+    query = set(tokens(claim))
+    documents = [Counter(tokens(f"{b.get('label', '')} {b['text']}")) for b in blocks]
+    lengths = [sum(document.values()) for document in documents]
+    average = max(sum(lengths) / len(blocks), 1)
+    frequency = Counter(word for document in documents for word in query & document.keys())
     scores = []
-    for doc, block in zip(docs, blocks):
-        norm = 1.2 * (0.25 + 0.75 * sum(doc.values()) / mean)
-        score = sum(math.log1p((len(docs)-freq[w]+0.5)/(freq[w]+0.5))
-                    * doc[w]*2.2/(doc[w]+norm) for w in words if doc[w])
-        scores.append((score, block))
-    return sorted(scores, key=lambda pair: -pair[0])
+    numeric = {word for word in query if word[0].isdigit()}
+    for block, counts, length in zip(blocks, documents, lengths):
+        bm25 = 0.0
+        for word in sorted(query & counts.keys()):
+            df = frequency[word]
+            idf = math.log1p((len(blocks) - df + .5) / (df + .5))
+            normalization = 1.2 * (.25 + .75 * length / average)
+            bm25 += idf * counts[word] * 2.2 / (counts[word] + normalization)
+        if agent:
+            bm25 += 1.35 * len(numeric & counts.keys())
+            if block["kind"] == "table" and numeric & counts.keys():
+                bm25 += 1.5
+        scores.append((block, round(bm25, 8)))
+    return sorted(scores, key=lambda entry: -entry[1])
 
 
-def select(ranked, budget=24000, k=16):
-    selected, used = [], 0
-    for _, block in ranked:
-        size = len(block["text"]) + len(block.get("section", "")) + 100
-        if size + used <= budget:
-            selected.append({key:block[key] for key in ("bid","section","page","text","kind")})
-            used += size
-        if len(selected) == k:
+def render(block):
+    location = " / ".join(str(block.get(key, "")) for key in ("page", "label") if block.get(key))
+    return f"[{block['bid']}] {location}\n{block['text']}"
+
+
+def select(ranking, budget, max_blocks=None):
+    chosen = []
+    for block, _ in ranking:
+        cost = len(render(block).encode("utf-8")) + 2
+        if cost > budget:
+            continue
+        chosen.append(block)
+        budget -= cost
+        if max_blocks is not None and len(chosen) == max_blocks:
             break
-    if not selected:
-        raise ValueError("No complete blocks fit the context budget")
-    return selected
+    return chosen

@@ -1,37 +1,37 @@
 import argparse
-import sys
 from pathlib import Path
+import sys
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from src.validation import KINDS, keyed, rows, schema, check_refs
-from src.paper_loader import read_paper
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.paper_loader import load_paper, read_paper
+from src.validation import check_eids, index, read_jsonl, validate
 
 
-def check(kind, path, inputs=None):
-    if kind == "paper":
-        return len(read_paper(Path(path).read_bytes())["blocks"])
-    items = keyed(rows(path))
-    sources = items if kind == "input" else keyed(rows(inputs)) if inputs else {}
-    papers = {}
-    for key, row in items.items():
-        schema(kind,row)
-        if sources:
-            ref = sources[key]
-            name = ref["article_path"]
-            if name not in papers:
-                papers[name] = read_paper(Path(name).read_bytes())
-            if papers[name]["paper_id"] != ref["paper_id"]:
-                raise ValueError("Mismatched article ID")
-            check_refs(row,papers[name])
-        if kind == "review" and row["reviewer_id"] == row["author_id"]:
-            raise ValueError("Independent reviewer must differ from author")
-    return len(items)
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--kind", required=True, choices=["paper", "input", "prediction", "annotation", "review"])
+    parser.add_argument("--path", type=Path, required=True)
+    parser.add_argument("--inputs", type=Path)
+    args = parser.parse_args()
+    if args.kind == "paper":
+        print(f"OK: {len(read_paper(args.path)['blocks'])} blocks")
+        return
+    rows = index(read_jsonl(args.path))
+    if not rows:
+        parser.error("No rows")
+    if args.kind in {"prediction", "annotation"} and not args.inputs:
+        parser.error("--inputs is required for cross-checking evidence IDs")
+    inputs = index(read_jsonl(args.inputs)) if args.inputs else {}
+    for key, row in rows.items():
+        validate(args.kind, row)
+        if args.kind == "input":
+            load_paper(row)
+        if args.inputs:
+            paper = load_paper(inputs[key])
+            if args.kind in {"prediction", "annotation"}:
+                check_eids(row, paper, "predicted_eids" if args.kind == "prediction" else "supporting_eids")
+    print(f"OK: {len(rows)} {args.kind} rows")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--kind",choices=KINDS,required=True)
-    parser.add_argument("--path",required=True)
-    parser.add_argument("--inputs")
-    args = parser.parse_args()
-    print("Validated:",check(args.kind,args.path,args.inputs))
+    main()

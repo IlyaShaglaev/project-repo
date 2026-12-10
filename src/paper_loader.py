@@ -1,11 +1,20 @@
 import json
-from src.validation import schema
+from functools import lru_cache
+from pathlib import Path
+
+from .validation import ROOT, validate
 
 
-def read_paper(data):
-    paper = json.loads(data)
-    schema("paper",paper)
-    ids = [block["bid"] for block in paper["blocks"]]
-    if len(set(ids)) != len(ids):
-        raise ValueError("Duplicate bid in paper")
+@lru_cache
+def read_paper(path):
+    paper = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    validate("paper", paper)
+    return paper
+
+
+def load_paper(row):
+    validate("input", row)
+    paper = read_paper((ROOT / row["article_path"]).resolve())
+    if paper["paper_id"] != row["paper_id"]:
+        raise ValueError(f"Wrong paper_id for {row['instance_id']}")
     return paper

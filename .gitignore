@@ -10,9 +10,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .DS_Store
-# Keep experiment logs in the submission: they document retrieval and self-check.
-# Ignore only local scratch logs.
-logs/.local/
-# Generated demo/ablation outputs are reproducible; official outputs belong in data/submission.
-outputs/*.json
-outputs/*.jsonl
+# Local source material, dependencies and model weights
+/data/papers/*.json
+!/data/papers/SYNTH_P01.json
+/data/robustness/papers/*.json
+*.gguf
+runtime/
