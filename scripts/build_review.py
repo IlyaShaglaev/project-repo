@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.score import ratio, score
 from src.paper_loader import load_paper
-from src.validation import ROOT, check_eids, index, read_jsonl, write_jsonl
+from src.validation import NON_PARTICIPANT_IDS, ROOT, check_eids, index, read_jsonl, validate, write_jsonl
 
 
 def changes(prediction, reference):
@@ -42,6 +42,33 @@ def evaluate_robustness(originals, predictions, manifest, reference):
 
 def normalize_whitespace(paper):
     return {**paper, "blocks": [{**block, "text": block["text"].split()} for block in paper["blocks"]]}
+
+
+def score_final(inputs, methods, traces, variants, manifest):
+    records = index(read_jsonl(ROOT / "data/submission/final_annotations.jsonl"))
+    if records.keys() != inputs.keys():
+        raise ValueError("Final annotations must cover every input")
+    for key, row in records.items():
+        validate("annotation", row)
+        if row["method"] != "final":
+            raise ValueError(f"Expected method=final for {key}")
+        check_eids(row, load_paper(inputs[key]), "supporting_eids")
+    confirmed = sum(row["review_status"] in {"agreed", "resolved"} and bool(row["reviewer_id"])
+                    and row["reviewer_id"] != row["annotator_id"]
+                    and {row["reviewer_id"], row["annotator_id"]}.isdisjoint(NON_PARTICIPANT_IDS)
+                    for row in records.values())
+    return {
+        "reference_file": "data/submission/final_annotations.jsonl",
+        "participant_confirmed": ratio(confirmed, len(records)),
+        "scores": {name: score(records, predictions) for name, predictions in methods.items()},
+        "pre_self_check": score(records, {key: trace["preliminary"] for key, trace in traces["agent"].items()
+                                          if "preliminary" in trace}),
+        "context_evidence_recall": {name: ratio(sum(
+            len(set(row["supporting_eids"]) & set(traces[name].get(key, {}).get("context_bids", [])))
+            for key, row in records.items()), sum(len(row["supporting_eids"]) for row in records.values()))
+            for name in methods},
+        "robustness": evaluate_robustness(methods["agent"], variants, manifest, records),
+    }
 
 
 def write_robustness_review(inputs, variants, manifest):
@@ -116,6 +143,8 @@ def main():
         for key, row in reference.items()), evidence_total) for name in methods}
     result_dir = ROOT / "outputs"
     result_dir.mkdir(exist_ok=True)
+    final_path = submission / "final_annotations.jsonl"
+    final_rows = index(read_jsonl(final_path)) if final_path.is_file() else {}
     participants = defaultdict(list)
     drafts = []
     for key, row in inputs.items():
@@ -127,9 +156,11 @@ def main():
         diff = {name: changes(results.get(key), ref) for name, results in methods.items()}
         drafts.append({"instance_id": key, "assigned_to": owner, "human_reviewed": False,
                        "proposal": ref, "differences_from_model": diff})
+        displayed = final_rows.get(key, ref)
+        displayed_diff = {name: changes(results.get(key), displayed) for name, results in methods.items()}
         lines = [f"## {key}", "", f"**{row['claim']['text']}**", "", row["claim"]["source_location"], "",
-                 f"Предлагаемый вердикт — `{ref['verdict']}`. {ref['rationale']}", ""]
-        for bid in ref["supporting_eids"]:
+                 f"Вердикт для сверки — `{displayed['verdict']}`. {displayed['rationale']}", ""]
+        for bid in displayed["supporting_eids"]:
             b = blocks[bid]
             lines.extend([f"- `{bid}` · стр. {b['page']} · {b.get('label', b.get('section', ''))}",
                           f"  > {' '.join(b['text'].split())}", ""])
@@ -137,8 +168,8 @@ def main():
             prediction = results.get(key)
             status = f"`{prediction['verdict']}`, {', '.join(prediction['predicted_eids']) or '∅'}. {prediction['rationale_short']}" if prediction else "технический сбой"
             lines.append(f"- **{name}** — {status}")
-            if diff[name]:
-                lines.append(f"  - Предлагаемое исправление — {'; '.join(diff[name])}")
+            for correction in displayed_diff[name]:
+                lines.append(f"  - Предлагаемое исправление — {correction}")
         participants[owner].extend(lines + [""])
     write_jsonl(assisted / "correction_drafts.jsonl", drafts)
     for owner, lines in participants.items():
@@ -151,6 +182,9 @@ def main():
         "technical_failure": sum("technical_failure" in row["differences_from_model"][name] for row in drafts),
     } for name in methods}
     (result_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+    if final_rows:
+        updated = score_final(inputs, methods, traces, variants, manifest)
+        (result_dir / "final_metrics.json").write_text(json.dumps(updated, indent=2) + "\n", encoding="utf-8")
     print(f"Prepared review packets for {len(participants)} participants and metrics for {len(inputs)} claims")
 
 

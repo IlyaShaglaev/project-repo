@@ -6,7 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.paper_loader import load_paper
-from src.validation import ROOT, check_eids, write_jsonl
+from src.validation import ROOT, check_eids, index, read_jsonl, write_jsonl
 
 
 # Each row records a claim grounded in the original paper and a separate AI-assisted reference.
@@ -88,7 +88,17 @@ def main():
                                  "transformation": change, "semantic_equivalence_checked": False,
                                  "checked_by": None,
                                  "preparation": "assistant_paraphrase" if change == "claim_paraphrase" else "whitespace_only_verified"})
-    for paper_id in {row["paper_id"] for row in inputs}:
+    manifest_path = robustness / "manifest.jsonl"
+    previous = index(read_jsonl(manifest_path), "variant_instance_id") if manifest_path.is_file() else {}
+    variant_path = robustness / "inputs.jsonl"
+    old_inputs = read_jsonl(variant_path) if variant_path.is_file() else []
+    if previous and old_inputs != variants:
+        raise ValueError("Existing robustness inputs differ from the generated set; review the differences before replacing them")
+    for row in manifest:
+        old = previous.get(row["variant_instance_id"])
+        if old and (old["source_instance_id"], old["transformation"]) == (row["source_instance_id"], row["transformation"]):
+            row.update({name: old[name] for name in ("semantic_equivalence_checked", "checked_by")})
+    for paper_id in sorted({row["paper_id"] for row in inputs}):
         file = ROOT / f"data/papers/{paper_id}.json"
         article = json.loads(file.read_text(encoding="utf-8"))
         for block in article["blocks"]:
@@ -100,8 +110,8 @@ def main():
     write_jsonl(submission / "inputs.jsonl", inputs)
     write_jsonl(reference_dir / "reference_annotations.jsonl", reference)
     write_jsonl(reference_dir / "assignments.jsonl", owned)
-    write_jsonl(robustness / "inputs.jsonl", variants)
-    write_jsonl(robustness / "manifest.jsonl", manifest)
+    write_jsonl(variant_path, variants)
+    write_jsonl(manifest_path, manifest)
     print(f"Prepared {len(inputs)} claims, {len(reference)} proposed references and {len(variants)} transformations")
 
 

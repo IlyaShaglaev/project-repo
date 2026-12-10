@@ -156,18 +156,29 @@ def main():
     parser.add_argument("--mme", type=Path, required=True)
     parser.add_argument("--cub", type=Path, required=True)
     args = parser.parse_args()
-    sources, checksums = [], []
+    checksum_path = ROOT / "data/papers/checksums.sha256"
+    expected = {}
+    if checksum_path.is_file():
+        for line in checksum_path.read_text(encoding="utf-8").splitlines():
+            digest, filename = line.split(maxsplit=1)
+            expected[filename] = digest
+    sources, checksums, extracted = [], [], []
     for paper_id, path in zip(PAPERS, (args.mme, args.cub)):
         meta = PAPERS[paper_id]
-        paper = extract(path, paper_id, meta)
-        (ROOT / "data/papers" / f"{paper_id}.json").write_text(
-            json.dumps(paper, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if meta["filename"] in expected and digest != expected[meta["filename"]]:
+            raise ValueError(f"{paper_id}: PDF checksum differs from the recorded experiment ({path})")
+        extracted.append(extract(path, paper_id, meta))
         sources.append({"paper_id": paper_id, **{key: meta[key] for key in
                         ("title", "source", "authors", "year", "version")}})
-        checksums.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {meta['filename']}")
-        print(f"{paper_id}: {len(paper['blocks'])} blocks across {meta['pages']} PDF pages")
+        checksums.append(f"{digest}  {meta['filename']}")
+    for paper in extracted:
+        paper_id = paper["paper_id"]
+        (ROOT / "data/papers" / f"{paper_id}.json").write_text(
+            json.dumps(paper, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"{paper_id}: {len(paper['blocks'])} blocks across {PAPERS[paper_id]['pages']} PDF pages")
     write_jsonl(ROOT / "data/submission/paper_sources.jsonl", sources)
-    (ROOT / "data/papers/checksums.sha256").write_text("\n".join(checksums) + "\n", encoding="utf-8")
+    checksum_path.write_text("\n".join(checksums) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

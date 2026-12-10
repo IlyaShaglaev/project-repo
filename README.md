@@ -1,33 +1,51 @@
-# SciAudit · проверка утверждений по научным статьям
+# SciAudit
 
-Проект на Python проверяет утверждения из MME-CoT и CUB локальной языковой моделью. На каждую статью приходится шесть утверждений. Все запуски модели идут через `llama.cpp` на компьютере, без API, сервера и ключей.
+Учебный проект о проверке научных утверждений по тексту статьи. В эксперименте 12 утверждений из двух публикаций: MME-CoT и CUB. Одна и та же локальная Qwen2.5-0.5B-Instruct работает в двух режимах. Однопроходная LLM отвечает после поиска BM25. Агент отдельно отбирает блоки, выносит предварительный вердикт и перепроверяет ответ.
 
-## Что открыть сначала
+## Материалы проекта
 
-- `reports/report.md` — результаты эксперимента, разбор ошибок и ограничения.
-- `reports/review_student_01.md` — шесть утверждений из MME-CoT с доказательствами и предложенными исправлениями.
-- `reports/review_student_02.md` — такой же набор для шести утверждений из CUB.
-- `reports/robustness_review.md` — восемь пар для проверки смысла перефразировок по пункту 11.
-- `reports/source_review.md` — повторная сверка всех 12 утверждений с оригинальными PDF, проведённая ассистентом. Записи сохранены в `data/submission/reviews.jsonl`.
-- `data/submission/manual.jsonl`, `*_corrected.jsonl` и `final_annotations.jsonl` — по 12 черновых записей для сверки участниками.
-- `data/submission/llm_raw.jsonl`, `data/submission/agent_raw.jsonl`, `data/robustness/predictions.jsonl` — результаты фактических локальных прогонов. `logs/` содержит кандидатов поиска, промежуточные ответы и параметры.
+| Материал | Содержание |
+|---|---|
+| [Отчёт](reports/report.md) | Выборка, устройство агента, метрики, ошибки и устойчивость |
+| [Конфигурация](reports/experiment_config.md) | Модель, параметры и условия сравнения |
+| [Сверка с оригиналами](reports/source_review.md) | 12 вердиктов с номерами страниц и блоков |
+| [Рецензия на CUB](reports/peer_review_student_01.md) и [рецензия на MME-CoT](reports/peer_review_student_02.md) | Решения по шести утверждениям напарника и четырём перефразировкам на участника |
+| [Распределение работы](reports/contributions.md) | Роли участников и ссылки на модули |
+| [Разметка](data/submission/final_annotations.jsonl) и [метрики](outputs/final_metrics.json) | 12 утверждений и 18 эталонных ссылок после сверки PDF |
 
-Черновики разметки подготовлены с помощью ИИ. Для сдачи зафиксируйте самостоятельную разметку, проверку напарником и реальное время проверки. Затем пересчитайте метрики по согласованному `final_annotations.jsonl`. Значение `human_minutes: 0` в черновике обозначает отсутствие замера.
+В `data/submission/` хранятся исходные ответы обеих систем, их исправленные версии и рецензии. В `logs/` записаны кандидаты поиска и ответы отдельных вызовов. В `data/robustness/` есть 16 вариантов восьми утверждений, результаты и пояснения к перефразировкам.
 
-## Воспроизвести на Windows
+Разметка, исправления и сверка источников в этой версии подготовлены ассистентом. Поле `human_minutes: 0` означает отсутствие замера. Самостоятельная разметка, рецензии участников и их личный вклад учитываются по фактически выполненной работе.
 
-Из корня проекта установите зависимости и соберите машиночитаемые статьи. Используйте исходные версии PDF. `data/papers/checksums.sha256` содержит контрольные суммы файлов, использованных в эксперименте. Если PDF уже скачаны, передайте пути к ним сразу.
+## Проверить сохранённый эксперимент
+
+Из корня проекта установите зависимости. Подойдёт Python 3.12. Если вы только распаковали архив или клонировали репозиторий, сначала восстановите корпус из PDF по командам ниже. Проверка использует сохранённые результаты и не запускает модель.
 
 ```powershell
 python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python scripts/verify_experiment.py
+python scripts/check_submission.py --allow-drafts
+```
+
+`verify_experiment.py` сверяет ответы с входами и журналами, проверяет ссылки, охват восьми утверждений и идентичность текстов после форматирования. Затем пересчитывает показатели из `final_annotations.jsonl` и сравнивает их с сохранёнными. Флаг `--allow-drafts` проверяет комплектность файлов с учётом их текущего статуса. Без флага проверка дополнительно требует подтверждённых записей участников.
+
+## Восстановить корпус из PDF
+
+Архив и Git-копия содержат код для восстановления полного корпуса. Если PDF уже скачаны, передайте их пути в `prepare_papers.py`. Контрольные суммы использованных версий находятся в `data/papers/checksums.sha256`.
+
+```powershell
 New-Item -ItemType Directory -Force runtime | Out-Null
 Invoke-WebRequest 'https://raw.githubusercontent.com/mlresearch/v267/main/assets/jiang25n/jiang25n.pdf' -OutFile 'runtime/jiang25n.pdf'
 Invoke-WebRequest 'https://arxiv.org/pdf/2505.16518v3' -OutFile 'runtime/2505.16518v3.pdf'
 python scripts/prepare_papers.py --mme runtime/jiang25n.pdf --cub runtime/2505.16518v3.pdf
 python scripts/prepare_claims.py
+python scripts/verify_experiment.py
 ```
 
-Для локальной генерации нужны `llama-completion.exe` из [сборки llama.cpp b13146](https://github.com/ggml-org/llama.cpp/releases/tag/b13146) и веса [Qwen2.5-0.5B-Instruct в формате GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF). Версия и SHA-256 использованных локальных весов видны в `reports/experiment_config.md`. Если используете другую квантизацию, ответы могут отличаться. На компьютере, где выполнен этот эксперимент, оба файла уже есть. Вариант ниже использует CPU. Для Vulkan можно задать `GGML_VK_VISIBLE_DEVICES` по выводу `llama-completion.exe --list-devices` и добавить `-GpuLayers 99`.
+## Повторить эксперимент без API
+
+Для генерации нужны `llama-completion.exe` из [llama.cpp b13146](https://github.com/ggml-org/llama.cpp/releases/tag/b13146) и [Qwen2.5-0.5B-Instruct в формате GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF). В `experiment_config.md` указана контрольная сумма весов эксперимента. Другая квантизация или устройство могут повлиять на ответы. На этом компьютере файлы для CPU уже доступны по путям ниже. Для другой машины замените их путями к своим файлам. Генерация выполняется в режиме `--offline`.
 
 ```powershell
 & .\scripts\experiment.ps1 `
@@ -35,23 +53,15 @@ python scripts/prepare_claims.py
   -Model 'D:\MedScope-Consilium-runtime\model.gguf'
 ```
 
-Если PowerShell блокирует запуск локального сценария, доступны отдельные команды Python. После определения путей команды работают автономно.
+Сценарий запускает 12 запросов к однопроходной LLM, 12 к агенту и 16 вариантов для проверки устойчивости. Новые ответы, логи и метрики записываются в `outputs/reproduction/`. Сохранённые результаты исходного эксперимента остаются в `data/` и `logs/`.
+
+Для отдельного запуска можно указать пути через параметры `--exe` и `--model` или переменные `SCIAUDIT_EXE` и `SCIAUDIT_MODEL`. Ниже две команды для случая, когда переменные уже заданы.
 
 ```powershell
-$env:SCIAUDIT_EXE = 'D:\CodexTemp\sciaudit-local\engine\llama-completion.exe'
-$env:SCIAUDIT_MODEL = 'D:\MedScope-Consilium-runtime\model.gguf'
 python run.py --method baseline --input data/submission/inputs.jsonl --output outputs/llm_raw.jsonl
 python run.py --method agent --input data/submission/inputs.jsonl --output outputs/agent_raw.jsonl
-python run.py --method agent --input data/robustness/inputs.jsonl --output outputs/robustness_predictions.jsonl
 ```
 
-Отдельные прогоны записываются в `outputs/`, чтобы результаты эксперимента оставались доступны. `scripts/build_review.py` обновляет карточки и метрики по сохранённым ответам. `scripts/prepare_submission_drafts.py` собирает из них черновики и сохраняет записи, которые уже обработали участники. Проверка с `--allow-drafts` проверяет комплектность и формат черновиков. Проверка без этого флага требует подтверждения участниками.
+## Сдача и защита
 
-```powershell
-python -m unittest discover -s tests -v
-python scripts/validate.py --kind paper --path data/papers/SYNTH_P01.json
-python scripts/validate.py --kind input --path data/submission/inputs.jsonl
-python scripts/validate.py --kind prediction --path data/submission/agent_raw.jsonl --inputs data/submission/inputs.jsonl
-python scripts/check_submission.py --allow-drafts
-python scripts/score.py --gold data/assisted/reference_annotations.jsonl --pred data/submission/agent_raw.jsonl
-```
+Пакет включает исходный код, данные эксперимента, отчёт и рецензии. Материалы для двух выступающих находятся в презентации PowerPoint. В `reports/contributions.md` указаны роли и ссылки на модули. Регистрация команды выполняется через форму из задания. Статус регистрации и факт передачи репозитория в имеющихся материалах не подтверждены. [Форма регистрации команды](https://forms.yandex.ru/u/6af1afd949af4721a3f0ceec)

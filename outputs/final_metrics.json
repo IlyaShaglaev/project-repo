@@ -1,0 +1,195 @@
+{
+  "reference_file": "data/submission/final_annotations.jsonl",
+  "participant_confirmed": {
+    "n": 0,
+    "d": 12,
+    "value": 0.0
+  },
+  "scores": {
+    "baseline": {
+      "coverage": {
+        "n": 12,
+        "d": 12,
+        "value": 1.0
+      },
+      "accuracy": {
+        "n": 7,
+        "d": 12,
+        "value": 0.5833333333333334
+      },
+      "evidence_precision_micro": {
+        "n": 9,
+        "d": 30,
+        "value": 0.3
+      },
+      "evidence_recall_micro": {
+        "n": 9,
+        "d": 18,
+        "value": 0.5
+      },
+      "exact_evidence_set": {
+        "n": 0,
+        "d": 12,
+        "value": 0.0
+      },
+      "verdict_counts": [
+        {
+          "reference": "warranted",
+          "prediction": "overclaimed",
+          "count": 5
+        },
+        {
+          "reference": "warranted",
+          "prediction": "warranted",
+          "count": 7
+        }
+      ]
+    },
+    "agent": {
+      "coverage": {
+        "n": 12,
+        "d": 12,
+        "value": 1.0
+      },
+      "accuracy": {
+        "n": 10,
+        "d": 12,
+        "value": 0.8333333333333334
+      },
+      "evidence_precision_micro": {
+        "n": 7,
+        "d": 34,
+        "value": 0.20588235294117646
+      },
+      "evidence_recall_micro": {
+        "n": 7,
+        "d": 18,
+        "value": 0.3888888888888889
+      },
+      "exact_evidence_set": {
+        "n": 0,
+        "d": 12,
+        "value": 0.0
+      },
+      "verdict_counts": [
+        {
+          "reference": "warranted",
+          "prediction": "overclaimed",
+          "count": 2
+        },
+        {
+          "reference": "warranted",
+          "prediction": "warranted",
+          "count": 10
+        }
+      ]
+    }
+  },
+  "pre_self_check": {
+    "coverage": {
+      "n": 12,
+      "d": 12,
+      "value": 1.0
+    },
+    "accuracy": {
+      "n": 10,
+      "d": 12,
+      "value": 0.8333333333333334
+    },
+    "evidence_precision_micro": {
+      "n": 7,
+      "d": 34,
+      "value": 0.20588235294117646
+    },
+    "evidence_recall_micro": {
+      "n": 7,
+      "d": 18,
+      "value": 0.3888888888888889
+    },
+    "exact_evidence_set": {
+      "n": 0,
+      "d": 12,
+      "value": 0.0
+    },
+    "verdict_counts": [
+      {
+        "reference": "warranted",
+        "prediction": "overclaimed",
+        "count": 2
+      },
+      {
+        "reference": "warranted",
+        "prediction": "warranted",
+        "count": 10
+      }
+    ]
+  },
+  "context_evidence_recall": {
+    "baseline": {
+      "n": 16,
+      "d": 18,
+      "value": 0.8888888888888888
+    },
+    "agent": {
+      "n": 14,
+      "d": 18,
+      "value": 0.7777777777777778
+    }
+  },
+  "robustness": {
+    "claim_paraphrase": {
+      "comparable": {
+        "n": 8,
+        "d": 8,
+        "value": 1.0
+      },
+      "unchanged_verdict": {
+        "n": 5,
+        "d": 8,
+        "value": 0.625
+      },
+      "unchanged_evidence": {
+        "n": 2,
+        "d": 8,
+        "value": 0.25
+      },
+      "original_accuracy": {
+        "n": 7,
+        "d": 8,
+        "value": 0.875
+      },
+      "variant_accuracy": {
+        "n": 6,
+        "d": 8,
+        "value": 0.75
+      }
+    },
+    "article_format": {
+      "comparable": {
+        "n": 8,
+        "d": 8,
+        "value": 1.0
+      },
+      "unchanged_verdict": {
+        "n": 7,
+        "d": 8,
+        "value": 0.875
+      },
+      "unchanged_evidence": {
+        "n": 6,
+        "d": 8,
+        "value": 0.75
+      },
+      "original_accuracy": {
+        "n": 7,
+        "d": 8,
+        "value": 0.875
+      },
+      "variant_accuracy": {
+        "n": 6,
+        "d": 8,
+        "value": 0.75
+      }
+    }
+  }
+}

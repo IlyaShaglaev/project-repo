@@ -8,7 +8,7 @@
 
 §3 and Table 1, PDF p. 4
 
-Предлагаемый вердикт — `warranted`. Table 1 gives both benchmark totals.
+Вердикт для сверки — `warranted`. [AI-assisted draft for student_01] Table 1 gives both benchmark totals.
 
 - `p04b002` · стр. 4 · Table 1 - Benchmark statistics
   > Total questions 1,130 - Reasoning questions 837 (74.1%) Multiple-choice questions 431 Free-form questions 406 - Perception questions 293 (25.9%) Multiple-choice questions 275 Free-form questions 18
@@ -27,7 +27,7 @@
 
 §4.2 and Table 2, PDF p. 8
 
-Предлагаемый вердикт — `warranted`. The Kimi k1.5 row reports 64.2 in the F1 column.
+Вердикт для сверки — `warranted`. [AI-assisted draft for student_01] The Kimi k1.5 row reports 64.2 in the F1 column.
 
 - `p08b017` · стр. 8 · Table 2 - Overall results
   > Kimi k1.5 | F1 Score: 64.2 | Precision: 92.0 | Image Precision: 78.1 | Conclusion Precision: 89.8 | Recall: 49.3 | Image Recall: 62.9 | Conclusion Recall: 47.9 | Average Robustness: 1.4 | Stability: 2.9 | CoT Perception: 65.7 | Direct Perception: 62.9 | Efficacy: 0.0 | CoT Reasoning: 40.0 | Direct Reasoning: 40.0 | Average Efficiency: 82.2 | Relevance Rate: 92.2 | Image Efficiency: 82.2 | Conclusion Efficiency: 97.2 | Reflection Quality: 72.2
@@ -43,7 +43,7 @@
 
 §4.2, ‘Models with reflection’, and Table 2, PDF p. 8
 
-Предлагаемый вердикт — `warranted`. The two F1 values are 56.2 for the base model and 62.0 for QVQ-72B, a 5.8-point gap.
+Вердикт для сверки — `warranted`. [AI-assisted draft for student_01] The two F1 values are 56.2 for the base model and 62.0 for QVQ-72B, a 5.8-point gap. Source review: [AI source review; PDF p. 8, Table 2 and §4.2] The respective F1 values are 56.2 for Qwen2-VL-72B and 62.0 for QVQ-72B, a gain of 5.8 points. The paragraph identifies Qwen2-VL-72B as the base model, so add it as evidence.
 
 - `p08b011` · стр. 8 · Table 2 - Overall results
   > Qwen2-VL-72B | F1 Score: 56.2 | Precision: 77.3 | Image Precision: 67.2 | Conclusion Precision: 70.3 | Recall: 44.2 | Image Recall: 57.1 | Conclusion Recall: 42.2 | Average Robustness: -2.0 | Stability: -6.3 | CoT Perception: 68.9 | Direct Perception: 75.2 | Efficacy: 2.3 | CoT Reasoning: 38.9 | Direct Reasoning: 36.6 | Average Efficiency: 96.5 | Relevance Rate: 92.9 | Image Efficiency: 86.0 | Conclusion Efficiency: 98.7 | Reflection Quality: 100
@@ -51,10 +51,13 @@
 - `p08b013` · стр. 8 · Table 2 - Overall results
   > QVQ-72B | F1 Score: 62.0 | Precision: 80.2 | Image Precision: 73.9 | Conclusion Precision: 77.5 | Recall: 50.5 | Image Recall: 60.1 | Conclusion Recall: 48.9 | Average Robustness: - | Stability: - | CoT Perception: 70.0 | Direct Perception: - | Efficacy: - | CoT Reasoning: 41.0 | Direct Reasoning: - | Average Efficiency: 74.0 | Relevance Rate: 83.7 | Image Efficiency: 63.9 | Conclusion Efficiency: 95.1 | Reflection Quality: 61.7
 
+- `p08b028` · стр. 8 · 4.2. Quantitative Results
+  > Models with reflection largely benefit CoT quality. As shown in Table 2, the F1 scores of the two models with reflection capability most closely approach GPT-4o. After specifically fine-tuning for the reasoning capabilities from Qwen2-VL-72B, QVQ surpasses its base model by 5.8%. Notably, although QVQ generates longer CoT sequences than Qwen2-VL-72B, QVQ’s precision still exceeds Qwen2- VL-72B by 2.9%, indicating superior accuracy in each rea- soning step. Kimi k1.5 also surpasses the previous state-of- the-art model GPT-4o, obtaining the highest CoT quality.
+
 - **baseline** — `warranted`, p08b011, p08b024, p07b030. The fine-grained reflection capability greatly enhances the CoT quality, e.g., QVQ achieves F1 Score of 62.0%, largely surpassing Qwen2-VL-72B by 6.8%. Kimi k1.5 beats GPT-4o and achieves the best quality. As a
-  - Предлагаемое исправление — evidence: ['p08b011', 'p08b024', 'p07b030'] -> ['p08b011', 'p08b013']
+  - Предлагаемое исправление — evidence: ['p08b011', 'p08b024', 'p07b030'] -> ['p08b011', 'p08b013', 'p08b028']
 - **agent** — `warranted`, p23b018, p24b003, p27b013. QVQ surpasses its base model by 5.8% in CoT quality, and Qwen2-VL-72B achieves F1 Score of 62.0%, which is significantly higher than GPT-4o's 56.2%. The fine-grained reflection capability greatly enhances the F
-  - Предлагаемое исправление — evidence: ['p23b018', 'p24b003', 'p27b013'] -> ['p08b011', 'p08b013']
+  - Предлагаемое исправление — evidence: ['p23b018', 'p24b003', 'p27b013'] -> ['p08b011', 'p08b013', 'p08b028']
 
 ## mme_04
 
@@ -62,7 +65,7 @@
 
 §4.2, ‘CoT impairs perception task performance’, PDF p. 9; Table 2, PDF p. 8
 
-Предлагаемый вердикт — `warranted`. Table 2 lists -6.8 in Stability for InternVL2.5-8B. This uses the reported metric column.
+Вердикт для сверки — `warranted`. [AI-assisted draft for student_01] Table 2 lists -6.8 in Stability for InternVL2.5-8B. This uses the reported metric column.
 
 - `p08b007` · стр. 8 · Table 2 - Overall results
   > InternVL2.5-8B | F1 Score: 41.1 | Precision: 60.0 | Image Precision: 52.4 | Conclusion Precision: 50.8 | Recall: 31.3 | Image Recall: 40.4 | Conclusion Recall: 30.6 | Average Robustness: -3.0 | Stability: -6.8 | CoT Perception: 56.8 | Direct Perception: 63.8 | Efficacy: 0.9 | CoT Reasoning: 30.4 | Direct Reasoning: 29.5 | Average Efficiency: 98.4 | Relevance Rate: 96.8 | Image Efficiency: 93.0 | Conclusion Efficiency: 98.9 | Reflection Quality: 100
@@ -78,7 +81,7 @@
 
 §4.2, ‘Reflection often fails to help’, PDF p. 9; Table 2, PDF p. 8
 
-Предлагаемый вердикт — `warranted`. Table 2 reports 61.7 for QVQ-72B and 60.6 for Virgo-72B, both close to 60%.
+Вердикт для сверки — `warranted`. [AI-assisted draft for student_01] Table 2 reports 61.7 for QVQ-72B and 60.6 for Virgo-72B, both close to 60%.
 
 - `p08b012` · стр. 8 · Table 2 - Overall results
   > Virgo-72B | F1 Score: 60.8 | Precision: 79.5 | Image Precision: 71.6 | Conclusion Precision: 72.7 | Recall: 49.2 | Image Recall: 60.5 | Conclusion Recall: 47.7 | Average Robustness: -2.6* | Stability: -2.2* | CoT Perception: 73.7* | Direct Perception: 75.9* | Efficacy: -3.1* | CoT Reasoning: 46.4* | Direct Reasoning: 49.5* | Average Efficiency: 75.0 | Relevance Rate: 90.6 | Image Efficiency: 79.8 | Conclusion Efficiency: 95.6 | Reflection Quality: 60.6
@@ -87,7 +90,8 @@
   > QVQ-72B | F1 Score: 62.0 | Precision: 80.2 | Image Precision: 73.9 | Conclusion Precision: 77.5 | Recall: 50.5 | Image Recall: 60.1 | Conclusion Recall: 48.9 | Average Robustness: - | Stability: - | CoT Perception: 70.0 | Direct Perception: - | Efficacy: - | CoT Reasoning: 41.0 | Direct Reasoning: - | Average Efficiency: 74.0 | Relevance Rate: 83.7 | Image Efficiency: 63.9 | Conclusion Efficiency: 95.1 | Reflection Quality: 61.7
 
 - **baseline** — `overclaimed`, p08b028, p08b012. The QVQ-72B model obtains reflection quality scores of about 60% on MME-CoT, while the Virgo-72B model only achieves a score of about 40%. This suggests that the QVQ-72B model may not be as effective in terms 1
-  - Предлагаемое исправление — verdict: overclaimed -> warranted; evidence: ['p08b028', 'p08b012'] -> ['p08b012', 'p08b013']
+  - Предлагаемое исправление — verdict: overclaimed -> warranted
+  - Предлагаемое исправление — evidence: ['p08b028', 'p08b012'] -> ['p08b012', 'p08b013']
 - **agent** — `warranted`, p09b026, p08b028. The QVQ-72B and Virgo-72B models obtain reflection quality scores of about 60%, indicating that approximately 40% of reflection attempts fail to contribute meaningfully to answer accuracy. Even for a closed-sou
   - Предлагаемое исправление — evidence: ['p09b026', 'p08b028'] -> ['p08b012', 'p08b013']
 
@@ -97,7 +101,7 @@
 
 §4.2 and Table 2, PDF p. 8
 
-Предлагаемый вердикт — `warranted`. The Average Robustness values are 0.6 and 0.2, respectively. Stability is a separate column.
+Вердикт для сверки — `warranted`. [AI-assisted draft for student_01] The Average Robustness values are 0.6 and 0.2, respectively. Stability is a separate column.
 
 - `p08b009` · стр. 8 · Table 2 - Overall results
   > InternVL2.5-8B-MPO | F1 Score: 43.0 | Precision: 60.4 | Image Precision: 60.8 | Conclusion Precision: 49.9 | Recall: 33.4 | Image Recall: 44.9 | Conclusion Recall: 31.8 | Average Robustness: 0.6 | Stability: 0.3 | CoT Perception: 62.5 | Direct Perception: 62.1 | Efficacy: 0.8 | CoT Reasoning: 30.1 | Direct Reasoning: 29.3 | Average Efficiency: 94.7 | Relevance Rate: 89.3 | Image Efficiency: 84.0 | Conclusion Efficiency: 96.4 | Reflection Quality: 100

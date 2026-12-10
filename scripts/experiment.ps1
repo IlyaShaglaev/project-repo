@@ -37,8 +37,9 @@ try {
             Write-Warning "Some cases failed in $($job.Name). See its run log."
         }
     }
-    Invoke-SciAuditPython scripts/score.py --gold data/assisted/reference_annotations.jsonl --pred outputs/reproduction/baseline.jsonl
-    Invoke-SciAuditPython scripts/score.py --gold data/assisted/reference_annotations.jsonl --pred outputs/reproduction/agent.jsonl
+    if (-not $failed) {
+        Invoke-SciAuditPython scripts/verify_experiment.py --reproduction outputs/reproduction
+    }
 } finally {
     Pop-Location
 }
